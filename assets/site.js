@@ -1,36 +1,28 @@
 'use strict';
 
 // Keep the full address out of the source and build it only on request.
-function revealEmail(link) {
-  const address = atob('d2ViQGZsb3JpYW5rbHVtYi5kZQ==');
-  link.href = 'mailto:' + address;
-  link.textContent = address;
-}
-
 function setupEmail(root) {
-  const contact = root.querySelector('[data-email-contact]');
-  if (contact) {
-    contact.addEventListener('click', () => {
-      const link = document.createElement('a');
-      revealEmail(link);
-      contact.href = link.href;
-      contact.after(link);
-    }, { once: true });
-  }
+  const button = root.querySelector('[data-email-address]');
+  if (!button) return;
 
-  root.querySelectorAll('[data-email-address]').forEach((slot) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'email-reveal';
-    button.textContent = 'Adresse anzeigen';
-    button.addEventListener('click', () => {
-      const link = document.createElement('a');
-      revealEmail(link);
-      button.replaceWith(link);
-      link.focus();
-    });
-    slot.replaceWith(button);
-  });
+  button.addEventListener('click', () => {
+    const encoded = [
+      78, 79, 5, 73, 70, 94, 71, 64, 69, 74,
+      66, 89, 68, 71, 77, 107, 95, 64, 74, 95,
+      69, 68, 64, 95, 64, 78, 65, 68, 89, 91
+    ];
+
+    const address = encoded
+      .reverse()
+      .map(code => String.fromCharCode(code ^ 43))
+      .join('');
+
+    const link = document.createElement('a');
+    link.href = 'mailto:' + address;
+    link.textContent = address;
+    button.replaceWith(link);
+    link.focus();
+  }, { once: true });
 }
 
 // Page navigation uses ordinary links. JavaScript only enhances image and slide views.
