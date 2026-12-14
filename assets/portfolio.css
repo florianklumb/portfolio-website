@@ -17,6 +17,10 @@ html { scroll-behavior: smooth; }
 body { background: var(--paper); }
 a { text-underline-offset: .25em; }
 a:hover { text-decoration: underline; }
+.email-reveal {
+  background: none; border: 0; padding: 0; font: inherit; color: var(--green);
+  cursor: pointer; text-decoration: underline; text-underline-offset: .25em;
+}
 button { cursor: pointer; font: inherit; }
 button, a { touch-action: manipulation; }
 :focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }

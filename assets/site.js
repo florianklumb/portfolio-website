@@ -1,9 +1,43 @@
 'use strict';
 
+// Keep the full address out of the source and build it only on request.
+function revealEmail(link) {
+  const address = atob('d2ViQGZsb3JpYW5rbHVtYi5kZQ==');
+  link.href = 'mailto:' + address;
+  link.textContent = address;
+}
+
+function setupEmail(root) {
+  const contact = root.querySelector('[data-email-contact]');
+  if (contact) {
+    contact.addEventListener('click', () => {
+      const link = document.createElement('a');
+      revealEmail(link);
+      contact.href = link.href;
+      contact.after(link);
+    }, { once: true });
+  }
+
+  root.querySelectorAll('[data-email-address]').forEach((slot) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'email-reveal';
+    button.textContent = 'Adresse anzeigen';
+    button.addEventListener('click', () => {
+      const link = document.createElement('a');
+      revealEmail(link);
+      button.replaceWith(link);
+      link.focus();
+    });
+    slot.replaceWith(button);
+  });
+}
+
 // Page navigation uses ordinary links. JavaScript only enhances image and slide views.
 document.addEventListener('DOMContentLoaded', () => {
   const root = document.getElementById('portfolio');
   if (!root) return;
+  setupEmail(root);
 
   const dialog = root.querySelector('[data-image-dialog]');
   if (dialog) {
